@@ -1,0 +1,28 @@
+Data Structures and Algorithms — Unit 1 Study Notes
+
+1. Abstract Data Type (ADT)
+An abstract data type defines a logical model of data and the operations allowed on it, without
+specifying the implementation. For example, a Stack ADT supports push, pop, peek and isEmpty.
+
+2. Complexity Analysis
+Time complexity describes how the running time grows with input size n. Space complexity describes
+the extra memory used. Big-O gives an asymptotic upper bound; Omega gives a lower bound; Theta gives
+a tight bound.
+
+Common growth rates from fastest to slowest:
+O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n).
+
+3. Example: Binary Search
+Binary search operates on a sorted array. It compares the target with the middle element and discards
+half of the remaining search space each step. Time complexity is O(log n) and space complexity is O(1)
+for the iterative version.
+
+4. Example: Linked List Traversal
+Traversing a singly linked list visits each node once, so it runs in O(n) time and O(1) extra space.
+Random access is O(n), unlike arrays where it is O(1).
+
+5. Important examination points
+- Always state the input size and the operation being analysed.
+- Explain best, average and worst cases separately.
+- Amortized analysis matters for dynamic arrays: append is amortized O(1).
+- Recursion uses stack space equal to recursion depth.
