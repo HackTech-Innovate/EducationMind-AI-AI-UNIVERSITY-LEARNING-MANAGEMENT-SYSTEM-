@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper-50 font-sans text-ink-800 antialiased dark:bg-ink-950 dark:text-ink-100;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-ink-950;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-paper-50 dark:ring-offset-ink-950;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full border-2 border-transparent bg-ink-300/70 bg-clip-padding dark:bg-ink-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-400 dark:bg-ink-600;
+  }
+}
+
+@layer components {
+  /* Warm parchment page with a faint ruled-notebook grid. */
+  .study-canvas {
+    background-color: #fbf8f1;
+    background-image:
+      linear-gradient(to right, rgba(30, 58, 138, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 58, 138, 0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .dark .study-canvas {
+    background-color: #0b1524;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.075) 1px, transparent 0),
+      radial-gradient(900px 500px at 12% -8%, rgba(37, 99, 235, 0.12), transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, rgba(245, 158, 11, 0.05), transparent 55%);
+    background-size: 24px 24px, 100% 100%, 100% 100%;
+  }
+
+  .surface {
+    @apply rounded-3xl border border-ink-200/60 bg-white/90 shadow-card backdrop-blur-sm dark:border-white/[0.07] dark:bg-ink-900/70;
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8;
+  }
+
+  /* A gold "highlighter" mark for inline emphasis. */
+  .highlighter {
+    background-image: linear-gradient(180deg, transparent 58%, rgba(252, 211, 77, 0.55) 58%);
+    background-repeat: no-repeat;
+  }
+  .dark .highlighter {
+    background-image: linear-gradient(180deg, transparent 58%, rgba(245, 158, 11, 0.42) 58%);
+  }
+
+  .prose-edumind {
+    @apply text-sm leading-7 text-ink-700 dark:text-ink-200;
+  }
+  .prose-edumind h1 {
+    @apply mb-4 mt-6 font-display text-2xl font-extrabold text-ink-950 first:mt-0 dark:text-white;
+  }
+  .prose-edumind h2 {
+    @apply mb-3 mt-7 border-b border-ink-100 pb-2 font-display text-lg font-bold text-ink-900 first:mt-0 dark:border-white/10 dark:text-white;
+  }
+  .prose-edumind h3 {
+    @apply mb-2 mt-5 font-display text-base font-bold text-ink-900 dark:text-white;
+  }
+  .prose-edumind p {
+    @apply my-3;
+  }
+  .prose-edumind ul {
+    @apply my-3 list-disc space-y-1.5 pl-5;
+  }
+  .prose-edumind ol {
+    @apply my-3 list-decimal space-y-1.5 pl-5;
+  }
+  .prose-edumind strong {
+    @apply font-semibold text-ink-900 dark:text-white;
+  }
+  .prose-edumind code {
+    @apply rounded-md bg-paper-100 px-1.5 py-0.5 font-mono text-[0.85em] text-brand-700 dark:bg-white/10 dark:text-brand-200;
+  }
+  .prose-edumind pre {
+    @apply my-4 overflow-x-auto rounded-2xl bg-ink-950 p-4 text-xs leading-6 text-ink-100;
+  }
+  .prose-edumind pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+  .prose-edumind blockquote {
+    @apply my-4 border-l-4 border-gold-400 bg-gold-50/70 py-2 pl-4 text-ink-600 dark:border-gold-400/50 dark:bg-gold-400/10 dark:text-ink-200;
+  }
+  .prose-edumind table {
+    @apply my-4 w-full border-collapse overflow-hidden rounded-xl text-xs;
+  }
+  .prose-edumind th {
+    @apply border border-ink-200 bg-paper-100 px-3 py-2 text-left font-semibold dark:border-white/10 dark:bg-white/5;
+  }
+  .prose-edumind td {
+    @apply border border-ink-200 px-3 py-2 align-top dark:border-white/10;
+  }
+  .prose-edumind a {
+    @apply font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300;
+  }
+  .prose-edumind hr {
+    @apply my-6 border-ink-100 dark:border-white/10;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
